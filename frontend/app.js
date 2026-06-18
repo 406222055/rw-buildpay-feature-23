@@ -134,12 +134,10 @@ function renderSummary(project) {
   const unsettledUnpaid = Math.max(contract - Math.max(paid, settled), 0);
   const overpaid = Math.max(paid - contract, 0);
 
-  const displayTotal = Math.max(contract, paid);
-  const settledPaidW = displayTotal > 0 ? (settledPaid / displayTotal) * 100 : 0;
-  const settledUnpaidW = displayTotal > 0 ? (settledUnpaid / displayTotal) * 100 : 0;
-  const unsettledPrepaidW = displayTotal > 0 ? (unsettledPrepaid / displayTotal) * 100 : 0;
-  const unsettledUnpaidW = displayTotal > 0 ? (unsettledUnpaid / displayTotal) * 100 : 0;
-  const overpaidW = displayTotal > 0 ? (overpaid / displayTotal) * 100 : 0;
+  const settledPaidW = contract > 0 ? (settledPaid / contract) * 100 : 0;
+  const settledUnpaidW = contract > 0 ? (settledUnpaid / contract) * 100 : 0;
+  const unsettledPrepaidW = contract > 0 ? (unsettledPrepaid / contract) * 100 : 0;
+  const unsettledUnpaidW = contract > 0 ? (unsettledUnpaid / contract) * 100 : 0;
 
   const paidPct = contract > 0 ? Math.round((paid / contract) * 100) : 0;
   const settledPct = contract > 0 ? Math.round((settled / contract) * 100) : 0;
@@ -172,7 +170,7 @@ function renderSummary(project) {
         ${settledUnpaid > 0 ? `<div class="fund-seg settled" style="width:${settledUnpaidW}%"></div>` : ""}
         ${unsettledPrepaid > 0 ? `<div class="fund-seg unsettled-prepaid" style="width:${unsettledPrepaidW}%"></div>` : ""}
         ${unsettledUnpaid > 0 ? `<div class="fund-seg unsettled" style="width:${unsettledUnpaidW}%"></div>` : ""}
-        ${overpaid > 0 ? `<div class="fund-seg overpaid" style="width:${overpaidW}%"></div>` : ""}
+        ${isOverPaid ? `<div class="fund-overflow-tip">超付 ${money(overpaid)}</div>` : ""}
       </div>
       <div class="fund-legend">
         ${settledPaid > 0 ? `<span><i class="dot paid"></i>已结算·已支付 ${money(settledPaid)}</span>` : ""}
@@ -180,7 +178,7 @@ function renderSummary(project) {
         ${unsettledPrepaid > 0 ? `<span><i class="dot unsettled-prepaid"></i>待结算·已预付 ${money(unsettledPrepaid)}</span>` : ""}
         ${unsettledUnpaid > 0 ? `<span><i class="dot unsettled"></i>待结算·未付 ${money(unsettledUnpaid)}</span>` : ""}
         ${unsettledTotal > 0 && unsettledPrepaid === 0 && unsettledUnpaid === 0 ? `<span><i class="dot unsettled"></i>待结算 ${money(unsettledTotal)}</span>` : ""}
-        ${overpaid > 0 ? `<span><i class="dot overpaid"></i>超付金额 ${money(overpaid)}</span>` : ""}
+        ${isOverPaid ? `<span><i class="dot overpaid"></i>超付金额 ${money(overpaid)}</span>` : ""}
       </div>
     </div>
   `;
