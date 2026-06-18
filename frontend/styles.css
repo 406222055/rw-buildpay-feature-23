@@ -376,6 +376,10 @@ textarea:focus {
   background: linear-gradient(90deg, #0f766e, #12805c);
 }
 
+.fund-seg.paid-advance {
+  background: linear-gradient(90deg, #0d9488, #10b981);
+}
+
 .fund-seg.settled {
   background: linear-gradient(90deg, #2563eb, #3b82f6);
 }
@@ -421,16 +425,16 @@ textarea:focus {
   background: #12805c;
 }
 
+.dot.paid-advance {
+  background: linear-gradient(135deg, #10b981 50%, #0d9488 50%);
+}
+
 .dot.settled {
   background: #2563eb;
 }
 
 .dot.unsettled {
   background: #9ca3af;
-}
-
-.dot.paid-unsettled {
-  background: linear-gradient(135deg, #12805c 50%, #0d9488 50%);
 }
 
 .dot.overpaid {
