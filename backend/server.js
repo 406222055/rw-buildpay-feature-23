@@ -183,8 +183,10 @@ function parseBody(req) {
 function publicProject(project) {
   const latestAcceptance = project.acceptanceRequests[project.acceptanceRequests.length - 1] || null;
   const latestSettlement = project.settlementRequests[project.settlementRequests.length - 1] || null;
-  const unsettledAmount = Math.max(project.contractAmount - project.settlementAmount, 0);
+  const maxPaidOrSettled = Math.max(project.paidAmount, project.settlementAmount);
+  const unsettledAmount = Math.max(project.contractAmount - maxPaidOrSettled, 0);
   const settledUnpaid = Math.max(project.settlementAmount - project.paidAmount, 0);
+  const paidUnsettled = Math.max(project.paidAmount - project.settlementAmount, 0);
   const paidRatio = project.contractAmount > 0 ? project.paidAmount / project.contractAmount : 0;
   const isOverPaid = project.paidAmount > project.contractAmount;
   return {
@@ -194,6 +196,7 @@ function publicProject(project) {
     unpaidAmount: Math.max(project.contractAmount - project.paidAmount, 0),
     unsettledAmount,
     settledUnpaid,
+    paidUnsettled,
     paidRatio,
     isOverPaid
   };

@@ -429,6 +429,10 @@ textarea:focus {
   background: #9ca3af;
 }
 
+.dot.paid-unsettled {
+  background: linear-gradient(135deg, #12805c 50%, #0d9488 50%);
+}
+
 .dot.overpaid {
   background: #c2410c;
   background-image: repeating-linear-gradient(
