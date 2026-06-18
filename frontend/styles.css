@@ -376,8 +376,12 @@ textarea:focus {
   background: linear-gradient(90deg, #0f766e, #12805c);
 }
 
-.fund-seg.paid-advance {
-  background: linear-gradient(90deg, #0d9488, #10b981);
+.fund-seg.unsettled-prepaid {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.12) 0 5px,
+    transparent 5px 10px
+  ), linear-gradient(90deg, #0d9488, #14b8a6);
 }
 
 .fund-seg.settled {
@@ -425,8 +429,12 @@ textarea:focus {
   background: #12805c;
 }
 
-.dot.paid-advance {
-  background: linear-gradient(135deg, #10b981 50%, #0d9488 50%);
+.dot.unsettled-prepaid {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.25) 0 2px,
+    transparent 2px 4px
+  ), linear-gradient(90deg, #0d9488, #14b8a6);
 }
 
 .dot.settled {
