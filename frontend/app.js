@@ -121,6 +121,24 @@ function renderProjectList() {
 }
 
 function renderSummary(project) {
+  const contract = project.contractAmount;
+  const settled = project.settlementAmount;
+  const paid = project.paidAmount;
+  const unsettled = project.unsettledAmount;
+  const settledUnpaid = project.settledUnpaid;
+  const exposure = Math.max(contract - paid, 0);
+  const isOverPaid = project.isOverPaid;
+
+  const displayTotal = Math.max(contract, paid);
+  const paidWidth = displayTotal > 0 ? Math.min((paid / displayTotal) * 100, 100) : 0;
+  const settledUnpaidWidth = displayTotal > 0 ? (settledUnpaid / displayTotal) * 100 : 0;
+  const unsettledWidth = displayTotal > 0 ? (unsettled / displayTotal) * 100 : 0;
+  const overpaidWidth = isOverPaid && displayTotal > 0 ? ((paid - contract) / displayTotal) * 100 : 0;
+
+  const paidPct = contract > 0 ? Math.round((paid / contract) * 100) : 0;
+  const settledPct = contract > 0 ? Math.round((settled / contract) * 100) : 0;
+  const fundBarClass = isOverPaid ? "fund-bar overpaid" : "fund-bar";
+
   els.projectSummary.innerHTML = `
     <div class="summary-grid">
       <div class="summary-main">
@@ -128,9 +146,37 @@ function renderSummary(project) {
         <p>${project.code} · ${project.contractor} · ${project.supervisor}</p>
         <div class="progress-bar"><div class="progress-fill" style="width:${project.progress}%"></div></div>
       </div>
-      <div class="mini"><span>合同金额</span><strong>${money(project.contractAmount)}</strong></div>
-      <div class="mini"><span>已支付</span><strong>${money(project.paidAmount)}</strong></div>
+      <div class="mini"><span>合同金额</span><strong>${money(contract)}</strong></div>
+      <div class="mini"><span>已结算</span><strong>${money(settled)}</strong></div>
+      <div class="mini"><span>已支付</span><strong class="${isOverPaid ? "overpaid-text" : ""}">${money(paid)}</strong></div>
+      <div class="mini"><span>待结算</span><strong>${money(unsettled)}</strong></div>
+      <div class="mini"><span>剩余敞口</span><strong>${money(exposure)}</strong></div>
       <div class="mini"><span>截止日期</span><strong>${project.deadline}</strong></div>
+    </div>
+    <div class="fund-progress">
+      <div class="fund-head">
+        <span>资金进度</span>
+        <span class="fund-pcts">
+          已支付 ${paidPct}% · 已结算 ${settledPct}%
+          ${isOverPaid ? `<span class="overpaid-tag">超付警示</span>` : ""}
+        </span>
+      </div>
+      <div class="${fundBarClass}">
+        ${isOverPaid ? `
+          <div class="fund-seg paid" style="width:${(contract / displayTotal) * 100}%"></div>
+          <div class="fund-seg overpaid" style="width:${overpaidWidth}%"></div>
+        ` : `
+          ${paid > 0 ? `<div class="fund-seg paid" style="width:${paidWidth}%"></div>` : ""}
+          ${settledUnpaid > 0 ? `<div class="fund-seg settled" style="width:${settledUnpaidWidth}%"></div>` : ""}
+          ${unsettled > 0 ? `<div class="fund-seg unsettled" style="width:${unsettledWidth}%"></div>` : ""}
+        `}
+      </div>
+      <div class="fund-legend">
+        <span><i class="dot paid"></i>已支付 ${money(paid)}</span>
+        <span><i class="dot settled"></i>已结算未付 ${money(settledUnpaid)}</span>
+        <span><i class="dot unsettled"></i>待结算 ${money(unsettled)}</span>
+        ${isOverPaid ? `<span><i class="dot overpaid"></i>超付金额 ${money(paid - contract)}</span>` : ""}
+      </div>
     </div>
   `;
   els.updatedAt.textContent = `更新于 ${dateTime(project.updatedAt)}`;

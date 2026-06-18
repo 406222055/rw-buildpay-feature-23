@@ -287,7 +287,7 @@ textarea:focus {
 
 .summary-grid {
   display: grid;
-  grid-template-columns: 1.3fr repeat(3, minmax(120px, 1fr));
+  grid-template-columns: 1.3fr repeat(6, minmax(110px, 1fr));
   gap: 12px;
   align-items: stretch;
 }
@@ -310,6 +310,134 @@ textarea:focus {
   display: block;
   margin-top: 8px;
   font-size: 18px;
+}
+
+.overpaid-text {
+  color: var(--red);
+}
+
+.fund-progress {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+
+.fund-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.fund-head > span:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fund-pcts {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.overpaid-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fund-bar {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.fund-bar.overpaid {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px rgba(194, 65, 12, 0.12);
+}
+
+.fund-seg {
+  height: 100%;
+  transition: width 0.35s ease;
+}
+
+.fund-seg.paid {
+  background: linear-gradient(90deg, #0f766e, #12805c);
+}
+
+.fund-seg.settled {
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+}
+
+.fund-seg.unsettled {
+  background: linear-gradient(90deg, #9ca3af, #d1d5db);
+}
+
+.fund-seg.overpaid {
+  background: linear-gradient(90deg, #c2410c, #dc2626);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.18) 6px,
+    transparent 6px,
+    transparent 12px
+  ), linear-gradient(90deg, #c2410c, #dc2626);
+}
+
+.fund-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.fund-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.dot.paid {
+  background: #12805c;
+}
+
+.dot.settled {
+  background: #2563eb;
+}
+
+.dot.unsettled {
+  background: #9ca3af;
+}
+
+.dot.overpaid {
+  background: #c2410c;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.3) 3px,
+    transparent 3px,
+    transparent 6px
+  );
 }
 
 .progress-bar {
@@ -443,9 +571,12 @@ textarea:focus {
   }
 
   .workspace,
-  .actions-grid,
-  .summary-grid {
+  .actions-grid {
     grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr 1fr 1fr;
   }
 
   .stats,
@@ -464,7 +595,8 @@ textarea:focus {
   }
 
   .stats,
-  .flow {
+  .flow,
+  .summary-grid {
     grid-template-columns: 1fr;
   }
 
@@ -474,5 +606,21 @@ textarea:focus {
 
   .event time {
     text-align: left;
+  }
+
+  .mini {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: 12px;
+  }
+
+  .summary-main {
+    padding-bottom: 12px;
+  }
+
+  .fund-legend {
+    flex-direction: column;
+    gap: 8px;
   }
 }
